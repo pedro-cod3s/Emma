@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Harassment Reporting System</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 AI Harassment Reporting System</h1>
+            <p>I'm Ana, your empathetic AI assistant. I'm here to help you file a harassment report safely and confidentially.</p>
+        </header>
+
+        <div class="chat-container">
+            <div id="chat-messages" class="chat-messages">
+                <div class="message assistant">
+                    <div class="message-content">
+                        <strong>Ana:</strong> Hello! I'm here to help you file a harassment report. Please tell me your name and what happened.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="input-container">
+                <input type="text" id="message-input" placeholder="Type your message here..." autocomplete="off">
+                <button id="send-button">Send</button>
+            </div>
+        </div>
+
+        <div class="info-panel">
+            <h3>📋 Collected Information</h3>
+            <div id="collected-info">
+                <p>No information collected yet.</p>
+            </div>
+            <button id="generate-report" class="report-button" style="display: none;">Generate Report</button>
+        </div>
+
+        <div id="report-modal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>📄 Harassment Report</h2>
+                <div id="report-content"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

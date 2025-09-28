@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio/Video Harassment Report Assistant (Fallback)</title>
+    <link rel="stylesheet" href="/static/styles_fallback.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎤📹 Harassment Report Assistant</h1>
+            <p>Your confidential AI assistant with audio and video support (Fallback Mode)</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Animated Avatar Area -->
+            <div class="avatar-container">
+                <div id="avatar-display" class="avatar-display">
+                    <div class="avatar-face">
+                        <div class="avatar-eyes">
+                            <div class="eye left-eye"></div>
+                            <div class="eye right-eye"></div>
+                        </div>
+                        <div class="avatar-mouth"></div>
+                    </div>
+                </div>
+                <div id="speech-status" class="speech-status">
+                    <div class="audio-visualizer">
+                        <div class="audio-bar"></div>
+                        <div class="audio-bar"></div>
+                        <div class="audio-bar"></div>
+                        <div class="audio-bar"></div>
+                        <div class="audio-bar"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Interface -->
+            <div class="chat-container">
+                <div id="chat-messages" class="chat-messages"></div>
+                
+                <div class="input-container">
+                    <input type="text" id="message-input" placeholder="Type your message here..." autocomplete="off">
+                    <button id="send-button">Send</button>
+                </div>
+            </div>
+
+            <!-- Collected Information Panel -->
+            <div class="info-panel">
+                <h3>📋 Collected Information</h3>
+                <div id="collected-info" class="collected-info">
+                    <p>No information collected yet.</p>
+                </div>
+                <button id="generate-report" class="generate-report-btn" style="display: none;">
+                    📧 Generate HR Report
+                </button>
+            </div>
+        </div>
+
+        <!-- Audio Controls -->
+        <div class="audio-controls">
+            <button id="speak-text" class="audio-btn">🔊 Speak Response</button>
+            <button id="stop-speech" class="audio-btn" style="display: none;">⏹️ Stop Speech</button>
+        </div>
+
+        <!-- Report Modal -->
+        <div id="report-modal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>📧 HR Report Generated</h2>
+                <div id="report-content">
+                    <!-- Report content will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Error Display -->
+        <div id="error-display" class="error-display" style="display: none;">
+            <p id="error-message"></p>
+        </div>
+    </div>
+
+    <script src="/static/script_fallback.js"></script>
+</body>
+</html>

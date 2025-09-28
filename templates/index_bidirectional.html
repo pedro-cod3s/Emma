@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bidirectional Beyond Presence Harassment Report Assistant</title>
+    <link rel="stylesheet" href="/static/styles_bidirectional.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎤📹 Bidirectional Harassment Report Assistant</h1>
+            <p>Beyond Presence writes to HR assistant and reads responses back</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Beyond Presence Avatar Container -->
+            <div class="avatar-container">
+                <div class="avatar-header">
+                    <h3>🤖 Beyond Presence AI</h3>
+                    <div id="avatar-status" class="avatar-status">Ready</div>
+                </div>
+                
+                <!-- Beyond Presence Agent Container -->
+                <div id="agent-container" class="agent-container">
+                    <!-- Beyond Presence iframe will be loaded here -->
+                </div>
+                
+                <!-- Communication Status -->
+                <div id="communication-status" class="communication-status">
+                    <div class="status-indicator">
+                        <span class="status-dot"></span>
+                        <span id="status-text">Waiting for communication...</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Interface -->
+            <div class="chat-container">
+                <div id="chat-messages" class="chat-messages"></div>
+                
+                <div class="input-container">
+                    <input type="text" id="message-input" placeholder="Type your message here..." autocomplete="off">
+                    <button id="send-button">Send</button>
+                </div>
+            </div>
+
+            <!-- Collected Information Panel -->
+            <div class="info-panel">
+                <h3>📋 Collected Information</h3>
+                <div id="collected-info" class="collected-info">
+                    <p>No information collected yet.</p>
+                </div>
+                <button id="generate-report" class="generate-report-btn" style="display: none;">
+                    📧 Generate HR Report
+                </button>
+            </div>
+        </div>
+
+        <!-- Communication Log -->
+        <div class="communication-log">
+            <h3>🔄 Beyond Presence Communication Log</h3>
+            <div id="communication-log" class="log-content">
+                <p>Communication log will appear here...</p>
+            </div>
+        </div>
+
+        <!-- Report Modal -->
+        <div id="report-modal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>📧 HR Report Generated</h2>
+                <div id="report-content">
+                    <!-- Report content will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Error Display -->
+        <div id="error-display" class="error-display" style="display: none;">
+            <p id="error-message"></p>
+        </div>
+    </div>
+
+    <!-- Beyond Presence Agent Embed Script -->
+    <script>
+        (function() {
+            const container = document.getElementById('agent-container');
+            const iframe = document.createElement('iframe');
+            
+            iframe.src = 'https://bey.chat/a1a9da9f-948f-4328-ad6b-0c3ce8c529a7';
+            iframe.style.width = '100%';
+            iframe.style.height = '100%';
+            iframe.style.border = 'none';
+            iframe.style.borderRadius = '10px';
+            iframe.allow = 'camera; microphone; fullscreen';
+            iframe.allowFullscreen = true;
+            
+            container.appendChild(iframe);
+            
+            // Handle iframe load
+            iframe.onload = function() {
+                console.log('Beyond Presence avatar loaded successfully');
+                document.getElementById('avatar-status').textContent = 'Connected';
+                document.getElementById('avatar-status').classList.add('connected');
+                updateCommunicationStatus('Beyond Presence avatar connected and ready');
+            };
+            
+            iframe.onerror = function() {
+                console.error('Failed to load Beyond Presence avatar');
+                document.getElementById('avatar-status').textContent = 'Connection Failed';
+                document.getElementById('avatar-status').classList.add('error');
+                updateCommunicationStatus('Failed to connect to Beyond Presence avatar');
+            };
+            
+            // Listen for messages from Beyond Presence iframe
+            window.addEventListener('message', function(event) {
+                if (event.origin === 'https://bey.chat') {
+                    console.log('Message from Beyond Presence:', event.data);
+                    handleBeyondPresenceMessage(event.data);
+                }
+            });
+            
+            window.addEventListener('resize', function() {
+                const containerWidth = container.clientWidth;
+                // Handle responsive adjustments if needed
+            });
+        })();
+        
+        function updateCommunicationStatus(message) {
+            const statusText = document.getElementById('status-text');
+            const statusDot = document.querySelector('.status-dot');
+            
+            statusText.textContent = message;
+            statusDot.classList.add('active');
+            
+            setTimeout(() => {
+                statusDot.classList.remove('active');
+            }, 2000);
+        }
+        
+        function handleBeyondPresenceMessage(data) {
+            console.log('Handling Beyond Presence message:', data);
+            // This function will be called when Beyond Presence sends messages
+            // You can implement specific handling based on the message structure
+        }
+    </script>
+
+    <script src="/static/script_bidirectional.js"></script>
+</body>
+</html>

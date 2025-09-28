@@ -1,0 +1,124 @@
+{
+  "name": "Workplace Harassment Report",
+  "description": "Comprehensive form for reporting workplace harassment, bullying, and discrimination incidents",
+  "version": "1.0",
+  "safety_keywords": [
+    "suicide", "self-harm", "violence", "threat", "weapon", "gun", "kill", "hurt", "danger", "unsafe"
+  ],
+  "escalation_triggers": [
+    "immediate_threat", "self_harm_risk", "violence_mentioned", "crisis_situation"
+  ],
+  "fields": [
+    {
+      "key": "reporter_name",
+      "label": "Your full name",
+      "type": "text",
+      "required": true,
+      "sensitive": true,
+      "category": "personal_info",
+      "options": []
+    },
+    {
+      "key": "reporter_email",
+      "label": "Your email address",
+      "type": "email",
+      "required": true,
+      "sensitive": true,
+      "category": "personal_info",
+      "options": []
+    },
+    {
+      "key": "reporter_department",
+      "label": "Your department or team",
+      "type": "text",
+      "required": true,
+      "sensitive": false,
+      "category": "workplace_info",
+      "options": []
+    },
+    {
+      "key": "incident_date",
+      "label": "When did the incident(s) occur?",
+      "type": "date",
+      "required": true,
+      "sensitive": false,
+      "category": "incident_details",
+      "options": []
+    },
+    {
+      "key": "incident_location",
+      "label": "Where did the incident(s) occur?",
+      "type": "text",
+      "required": true,
+      "sensitive": false,
+      "category": "incident_details",
+      "options": []
+    },
+    {
+      "key": "harasser_name",
+      "label": "Name of the person(s) who harassed you (if known)",
+      "type": "text",
+      "required": false,
+      "sensitive": true,
+      "category": "harasser_info",
+      "options": []
+    },
+    {
+      "key": "incident_description",
+      "label": "Please describe in detail what happened",
+      "type": "textarea",
+      "required": true,
+      "sensitive": false,
+      "category": "incident_details",
+      "options": []
+    },
+    {
+      "key": "harassment_type",
+      "label": "What type of harassment occurred?",
+      "type": "select",
+      "required": true,
+      "sensitive": false,
+      "category": "incident_details",
+      "options": [
+        "Sexual harassment",
+        "Verbal harassment",
+        "Physical harassment",
+        "Discrimination based on race",
+        "Discrimination based on gender",
+        "Discrimination based on age",
+        "Discrimination based on religion",
+        "Discrimination based on disability",
+        "Bullying",
+        "Retaliation",
+        "Other"
+      ]
+    },
+    {
+      "key": "witnesses",
+      "label": "Were there any witnesses?",
+      "type": "text",
+      "required": false,
+      "sensitive": true,
+      "category": "incident_details",
+      "options": []
+    },
+    {
+      "key": "impact_description",
+      "label": "How has this harassment affected you?",
+      "type": "textarea",
+      "required": true,
+      "sensitive": false,
+      "category": "impact_assessment",
+      "options": []
+    },
+    {
+      "key": "anonymity_preference",
+      "label": "Would you prefer to remain anonymous?",
+      "type": "boolean",
+      "required": true,
+      "sensitive": false,
+      "category": "preferences",
+      "options": []
+    }
+  ]
+}

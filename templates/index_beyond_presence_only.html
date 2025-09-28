@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beyond Presence Only - Speech-to-Text + HR Assistant</title>
+    <link rel="stylesheet" href="/static/styles_beyond_presence_only.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎤📹 Beyond Presence Only</h1>
+            <p>Beyond Presence handles speech-to-text and passes to HR Assistant</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Beyond Presence Avatar Container -->
+            <div class="avatar-container">
+                <div class="avatar-header">
+                    <h3>🎤 Beyond Presence</h3>
+                    <div id="bp-status" class="bp-status">Ready</div>
+                </div>
+                
+                <!-- Beyond Presence Agent Container -->
+                <div id="agent-container" class="agent-container">
+                    <!-- Beyond Presence iframe will be loaded here -->
+                </div>
+                
+                <!-- Beyond Presence Status -->
+                <div id="bp-info" class="bp-info">
+                    <div class="bp-role">
+                        <span class="role-icon">🎤</span>
+                        <span>Speech-to-Text + Communication</span>
+                    </div>
+                    <div class="bp-description">
+                        Beyond Presence listens to you, transcribes your speech, and passes it to the HR Assistant
+                    </div>
+                </div>
+            </div>
+
+            <!-- HR Assistant Chat Interface -->
+            <div class="chat-container">
+                <div class="chat-header">
+                    <h3>🤖 HR Assistant</h3>
+                    <div class="assistant-status">Active</div>
+                </div>
+                
+                <div id="chat-messages" class="chat-messages"></div>
+                
+                <div class="input-container">
+                    <input type="text" id="message-input" placeholder="Type your message here or speak to Beyond Presence..." autocomplete="off">
+                    <button id="send-button">Send</button>
+                </div>
+                
+                <!-- Beyond Presence Transcription Display -->
+                <div id="transcription-display" class="transcription-display" style="display: none;">
+                    <h4>🎤 Beyond Presence heard:</h4>
+                    <div id="transcription-text" class="transcription-text"></div>
+                </div>
+            </div>
+
+            <!-- Collected Information Panel -->
+            <div class="info-panel">
+                <h3>📋 Collected Information</h3>
+                <div id="collected-info" class="collected-info">
+                    <p>No information collected yet.</p>
+                </div>
+                <button id="generate-report" class="generate-report-btn" style="display: none;">
+                    📧 Generate HR Report
+                </button>
+            </div>
+        </div>
+
+        <!-- Beyond Presence Communication Flow -->
+        <div class="bp-flow">
+            <h3>🎤 Beyond Presence Communication Flow</h3>
+            <div class="flow-diagram">
+                <div class="flow-step">
+                    <div class="step-icon">👤</div>
+                    <div class="step-text">You speak</div>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-step">
+                    <div class="step-icon">🎤</div>
+                    <div class="step-text">Beyond Presence<br/>listens & transcribes</div>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-step">
+                    <div class="step-icon">📝</div>
+                    <div class="step-text">Text appears in<br/>HR Assistant input</div>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-step">
+                    <div class="step-icon">🤖</div>
+                    <div class="step-text">HR Assistant<br/>processes</div>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-step">
+                    <div class="step-icon">🎤</div>
+                    <div class="step-text">Beyond Presence<br/>speaks response</div>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-step">
+                    <div class="step-icon">👤</div>
+                    <div class="step-text">You hear response</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Report Modal -->
+        <div id="report-modal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>📧 HR Report Generated</h2>
+                <div id="report-content">
+                    <!-- Report content will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Error Display -->
+        <div id="error-display" class="error-display" style="display: none;">
+            <p id="error-message"></p>
+        </div>
+    </div>
+
+    <!-- Beyond Presence Agent Embed Script -->
+    <script>
+        (function() {
+            const container = document.getElementById('agent-container');
+            const iframe = document.createElement('iframe');
+            
+            iframe.src = 'https://bey.chat/a1a9da9f-948f-4328-ad6b-0c3ce8c529a7';
+            iframe.style.width = '100%';
+            iframe.style.height = '100%';
+            iframe.style.border = 'none';
+            iframe.style.borderRadius = '10px';
+            iframe.allow = 'camera; microphone; fullscreen';
+            iframe.allowFullscreen = true;
+            
+            container.appendChild(iframe);
+            
+            // Handle iframe load
+            iframe.onload = function() {
+                console.log('Beyond Presence loaded successfully');
+                document.getElementById('bp-status').textContent = 'Connected';
+                document.getElementById('bp-status').classList.add('connected');
+                updateBPStatus('Beyond Presence is ready to listen and transcribe');
+            };
+            
+            iframe.onerror = function() {
+                console.error('Failed to load Beyond Presence');
+                document.getElementById('bp-status').textContent = 'Connection Failed';
+                document.getElementById('bp-status').classList.add('error');
+                updateBPStatus('Failed to connect to Beyond Presence');
+            };
+            
+            // Listen for messages from Beyond Presence iframe
+            window.addEventListener('message', function(event) {
+                if (event.origin === 'https://bey.chat') {
+                    console.log('Message from Beyond Presence:', event.data);
+                    handleBeyondPresenceMessage(event.data);
+                }
+            });
+            
+            window.addEventListener('resize', function() {
+                const containerWidth = container.clientWidth;
+                // Handle responsive adjustments if needed
+            });
+        })();
+        
+        function updateBPStatus(message) {
+            const bpInfo = document.getElementById('bp-info');
+            const description = bpInfo.querySelector('.bp-description');
+            description.textContent = message;
+        }
+        
+        function handleBeyondPresenceMessage(data) {
+            console.log('Handling Beyond Presence message:', data);
+            
+            // Handle speech transcription from Beyond Presence
+            if (data.type === 'speech_transcription') {
+                handleSpeechTranscription(data.transcribed_text, data.confidence);
+            }
+            
+            // Handle other Beyond Presence communications
+            if (data.type === 'beyond_presence_communication') {
+                console.log('Beyond Presence communication:', data);
+            }
+        }
+        
+        function handleSpeechTranscription(transcribedText, confidence) {
+            // Show transcription in the display
+            const transcriptionDisplay = document.getElementById('transcription-display');
+            const transcriptionText = document.getElementById('transcription-text');
+            
+            transcriptionText.textContent = transcribedText;
+            transcriptionDisplay.style.display = 'block';
+            
+            // Transcribe to input field
+            const messageInput = document.getElementById('message-input');
+            messageInput.value = transcribedText;
+            
+            // Add visual feedback to chat
+            addMessageToChat('transcription', `Beyond Presence heard: "${transcribedText}"`);
+            
+            // Log the transcription
+            logBeyondPresenceTranscription(transcribedText, confidence);
+            
+            // Auto-send the message after a short delay
+            setTimeout(() => {
+                if (messageInput.value.trim()) {
+                    sendMessage();
+                }
+            }, 1500);
+        }
+        
+        function addMessageToChat(role, content) {
+            const chatMessages = document.getElementById('chat-messages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${role}`;
+            
+            const timestamp = new Date().toLocaleTimeString();
+            messageDiv.innerHTML = `
+                <div>${content}</div>
+                <div class="message-timestamp">${timestamp}</div>
+            `;
+            
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+        
+        async function logBeyondPresenceTranscription(transcribedText, confidence) {
+            try {
+                const response = await fetch('/api/beyond-presence/transcription', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        conversation_id: window.conversationId,
+                        transcribed_text: transcribedText,
+                        confidence: confidence || 0.9,
+                        timestamp: new Date().toISOString()
+                    })
+                });
+
+                if (response.ok) {
+                    console.log('Beyond Presence transcription logged successfully');
+                }
+            } catch (error) {
+                console.error('Error logging Beyond Presence transcription:', error);
+            }
+        }
+    </script>
+
+    <script src="/static/script_beyond_presence_only.js"></script>
+</body>
+</html>

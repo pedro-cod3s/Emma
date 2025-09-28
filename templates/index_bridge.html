@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beyond Presence Bridge - HR Assistant Communication</title>
+    <link rel="stylesheet" href="/static/styles_bridge.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎤📹 Beyond Presence Bridge</h1>
+            <p>Beyond Presence connects you to the HR Assistant - Pure Communication Bridge</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Beyond Presence Avatar Container -->
+            <div class="avatar-container">
+                <div class="avatar-header">
+                    <h3>🎤 Beyond Presence Bridge</h3>
+                    <div id="bridge-status" class="bridge-status">Ready</div>
+                </div>
+                
+                <!-- Beyond Presence Agent Container -->
+                <div id="agent-container" class="agent-container">
+                    <!-- Beyond Presence iframe will be loaded here -->
+                </div>
+                
+                <!-- Bridge Status -->
+                <div id="bridge-info" class="bridge-info">
+                    <div class="bridge-role">
+                        <span class="role-icon">🔗</span>
+                        <span>Communication Bridge</span>
+                    </div>
+                    <div class="bridge-description">
+                        Beyond Presence only passes messages between you and the HR Assistant
+                    </div>
+                </div>
+            </div>
+
+            <!-- HR Assistant Chat Interface -->
+            <div class="chat-container">
+                <div class="chat-header">
+                    <h3>🤖 HR Assistant</h3>
+                    <div class="assistant-status">Active</div>
+                </div>
+                
+                <div id="chat-messages" class="chat-messages"></div>
+                
+                <div class="input-container">
+                    <input type="text" id="message-input" placeholder="Type your message here..." autocomplete="off">
+                    <button id="send-button">Send</button>
+                </div>
+            </div>
+
+            <!-- Collected Information Panel -->
+            <div class="info-panel">
+                <h3>📋 Collected Information</h3>
+                <div id="collected-info" class="collected-info">
+                    <p>No information collected yet.</p>
+                </div>
+                <button id="generate-report" class="generate-report-btn" style="display: none;">
+                    📧 Generate HR Report
+                </button>
+            </div>
+        </div>
+
+        <!-- Communication Flow -->
+        <div class="communication-flow">
+            <h3>🔄 Communication Flow</h3>
+            <div class="flow-diagram">
+                <div class="flow-step">
+                    <div class="step-icon">👤</div>
+                    <div class="step-text">You speak</div>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-step">
+                    <div class="step-icon">🎤</div>
+                    <div class="step-text">Beyond Presence<br/>listens & passes</div>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-step">
+                    <div class="step-icon">🤖</div>
+                    <div class="step-text">HR Assistant<br/>processes</div>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-step">
+                    <div class="step-icon">🎤</div>
+                    <div class="step-text">Beyond Presence<br/>speaks response</div>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-step">
+                    <div class="step-icon">👤</div>
+                    <div class="step-text">You hear response</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Report Modal -->
+        <div id="report-modal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>📧 HR Report Generated</h2>
+                <div id="report-content">
+                    <!-- Report content will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Error Display -->
+        <div id="error-display" class="error-display" style="display: none;">
+            <p id="error-message"></p>
+        </div>
+    </div>
+
+    <!-- Beyond Presence Agent Embed Script -->
+    <script>
+        (function() {
+            const container = document.getElementById('agent-container');
+            const iframe = document.createElement('iframe');
+            
+            iframe.src = 'https://bey.chat/a1a9da9f-948f-4328-ad6b-0c3ce8c529a7';
+            iframe.style.width = '100%';
+            iframe.style.height = '100%';
+            iframe.style.border = 'none';
+            iframe.style.borderRadius = '10px';
+            iframe.allow = 'camera; microphone; fullscreen';
+            iframe.allowFullscreen = true;
+            
+            container.appendChild(iframe);
+            
+            // Handle iframe load
+            iframe.onload = function() {
+                console.log('Beyond Presence bridge loaded successfully');
+                document.getElementById('bridge-status').textContent = 'Connected';
+                document.getElementById('bridge-status').classList.add('connected');
+                updateBridgeStatus('Beyond Presence bridge is ready to relay messages');
+            };
+            
+            iframe.onerror = function() {
+                console.error('Failed to load Beyond Presence bridge');
+                document.getElementById('bridge-status').textContent = 'Connection Failed';
+                document.getElementById('bridge-status').classList.add('error');
+                updateBridgeStatus('Failed to connect to Beyond Presence bridge');
+            };
+            
+            // Listen for messages from Beyond Presence iframe
+            window.addEventListener('message', function(event) {
+                if (event.origin === 'https://bey.chat') {
+                    console.log('Message from Beyond Presence bridge:', event.data);
+                    handleBeyondPresenceMessage(event.data);
+                }
+            });
+            
+            window.addEventListener('resize', function() {
+                const containerWidth = container.clientWidth;
+                // Handle responsive adjustments if needed
+            });
+        })();
+        
+        function updateBridgeStatus(message) {
+            const bridgeInfo = document.getElementById('bridge-info');
+            const description = bridgeInfo.querySelector('.bridge-description');
+            description.textContent = message;
+        }
+        
+        function handleBeyondPresenceMessage(data) {
+            console.log('Handling Beyond Presence bridge message:', data);
+            // This function will be called when Beyond Presence sends messages
+            // Beyond Presence should only relay messages, not initiate conversations
+        }
+    </script>
+
+    <script src="/static/script_bridge.js"></script>
+</body>
+</html>

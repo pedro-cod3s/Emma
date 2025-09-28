@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio/Video Harassment Report Assistant</title>
+    <link rel="stylesheet" href="/static/styles_av.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎤📹 Harassment Report Assistant</h1>
+            <p>Your confidential AI assistant with audio and video support</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Video Display Area -->
+            <div class="video-container">
+                <video id="avatar-video" controls autoplay muted style="display: none;">
+                    <source src="" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <div id="video-placeholder" class="video-placeholder">
+                    <div class="avatar-icon">🤖</div>
+                    <p>AI Assistant Ready</p>
+                </div>
+            </div>
+
+            <!-- Chat Interface -->
+            <div class="chat-container">
+                <div id="chat-messages" class="chat-messages"></div>
+                
+                <div class="input-container">
+                    <input type="text" id="message-input" placeholder="Type your message here..." autocomplete="off">
+                    <button id="send-button">Send</button>
+                </div>
+            </div>
+
+            <!-- Collected Information Panel -->
+            <div class="info-panel">
+                <h3>📋 Collected Information</h3>
+                <div id="collected-info" class="collected-info">
+                    <p>No information collected yet.</p>
+                </div>
+                <button id="generate-report" class="generate-report-btn" style="display: none;">
+                    📧 Generate HR Report
+                </button>
+            </div>
+        </div>
+
+        <!-- Audio Controls -->
+        <div class="audio-controls">
+            <button id="play-audio" class="audio-btn" style="display: none;">🔊 Play Audio</button>
+            <button id="stop-audio" class="audio-btn" style="display: none;">⏹️ Stop Audio</button>
+        </div>
+
+        <!-- Report Modal -->
+        <div id="report-modal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>📧 HR Report Generated</h2>
+                <div id="report-content">
+                    <!-- Report content will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Error Display -->
+        <div id="error-display" class="error-display" style="display: none;">
+            <p id="error-message"></p>
+        </div>
+    </div>
+
+    <script src="/static/script_av.js"></script>
+</body>
+</html>
